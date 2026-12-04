@@ -1,79 +1,64 @@
-# Mausequest – Programmieren lernen, Käsestück für Käsestück 🐭🧀
+# Codequest 🐭🐿️🍊 – Python lernen, Level für Level
 
-(Maus-Version von Codequest – das Original liegt als Backup in `../CodingLearning-Backup`.)
+**Jetzt spielen: <https://icy3309.github.io/codequest/>**
 
-Eine kleine Lern-App im Browser: kurze Erklärung → Befehlsliste mit Beispiel → Aufgabe → automatische Prüfung → Feedback, auch per KI: Der Knopf „KI-Feedback kopieren“ legt einen fertigen Prompt (Aufgabe, Code, Testergebnisse, bisherige Versuche) in die Zwischenablage – zum Einfügen in Claude, ChatGPT & Co. Nach jedem Themenbereich gibt es ein Projekt. Dazu: Punkte, Ränge, Tagesaufgaben, ein Wochenrätsel mit 3 Stufen, Freundesliste mit Online-Status und Ranglisten.
+Codequest ist eine kleine, liebevolle Lern-App, mit der du **Programmieren in Python** lernst – direkt im Browser, ohne etwas zu installieren. Statt trockener Theorie gibt es kurze Erklärungen, kleine Aufgaben und sofortiges Feedback. Begleitet wirst du dabei von einem Pixel-Maskottchen, das sich mit dir freut (oder dich tröstet, wenn's mal nicht klappt).
 
-**Inhalt bisher:** Python mit 10 Themen × (4 Level + 1 Projekt) = 50 Aufgaben. JavaScript, SQL, HTML/CSS und Java sind vorbereitet („bald“).
+Geeignet für alle, die **noch nie programmiert** haben – und für alle, die ihr Python auffrischen wollen.
 
-## Lokal starten
+## So funktioniert's
 
-Kein Build, keine Installation – nur Python 3 (auf dem Mac schon da):
+1. **Lesen** – Jedes Level erklärt kurz einen neuen Befehl, mit Beispiel.
+2. **Schreiben** – Du löst eine kleine Aufgabe im Code-Editor.
+3. **Prüfen** – Ein Klick, und dein Code wird automatisch getestet. Du siehst sofort, was schon klappt und was noch nicht.
+4. **Sterne sammeln** – Bis zu 3 ⭐ pro Level. Hinweise helfen dir, wenn du feststeckst.
 
-```bash
-cd ~/Desktop/Claude/Code/CodingLearning
-python3 -m http.server 8000
-```
+Am Ende jedes Themas wartet ein **Projekt**, in dem du alles Gelernte Schritt für Schritt zu einem kleinen Programm zusammenbaust – zum Beispiel einen Begrüßungs-Bot oder einen Ticket-Automaten.
 
-Dann <http://localhost:8000> öffnen. Ohne weitere Einrichtung läuft alles **offline** (Fortschritt im Browser). Python selbst läuft per [Pyodide](https://pyodide.org) im Browser – beim ersten Ausführen lädt es ca. 10 MB (danach aus dem Cache).
+## Was du lernst
 
-`http://localhost:8000/verify.html` prüft alle Musterlösungen gegen ihre Tests – nach Änderungen an Inhalten aufrufen.
+50 Aufgaben in 10 Themen (je 4 Level + 1 Projekt):
 
-## Online-Teil einrichten (Freunde, Rangliste, Wochen-Wertung)
+| # | Thema | Inhalt |
+|---|---|---|
+| 1 | Erste Schritte | Ausgabe, Variablen, Rechnen, Eingabe |
+| 2 | Entscheidungen | Vergleiche, if/elif/else, Logik |
+| 3 | Schleifen | while, for, range, break |
+| 4 | Strings vertieft | Index, Slicing, Methoden |
+| 5 | Listen & Tupel | Sammlungen von Werten |
+| 6 | Dictionaries & Sets | Schlüssel-Wert-Paare, Mengen |
+| 7 | Funktionen | def, Parameter, return, lambda |
+| 8 | Fehler & Robustheit | Fehlermeldungen, try/except, raise |
+| 9 | Objektorientierung | Klassen, Objekte, Vererbung |
+| 10 | Fortgeschrittene Basics | Comprehensions, Module, Rekursion, Generatoren |
 
-1. **Supabase-Projekt anlegen** auf <https://supabase.com> (neues, eigenes Projekt; Region am besten EU).
-2. **SQL ausführen:** Im Dashboard → *SQL Editor* nacheinander `supabase/schema.sql`, `supabase/update-1-security.sql`, den geheimen Pepper (Zeile `insert into public.app_secrets …` mit dem Wert aus `.puzzle-generator/pepper.txt`) und `supabase/puzzles.sql` ausführen.
-3. **Zugangsdaten eintragen:** *Project Settings → API* → `Project URL` und den `anon`/`publishable` Key in `js/config.js` eintragen. (Beide sind öffentlich – geschützt wird alles per Row-Level-Security.)
-4. **Login-Weiterleitung:** *Authentication → URL Configuration* → `Site URL` = `http://localhost:8000` (bzw. später die echte Adresse) und dieselbe Adresse unter *Redirect URLs* eintragen.
-5. *(Optional, wird von der App nicht mehr genutzt)* Die Edge Function `supabase/functions/review` war für direktes Claude-Feedback gedacht. Seit dem Knopf „KI-Feedback kopieren“ braucht es sie und einen API-Key nicht mehr.
+JavaScript, SQL, HTML/CSS und Java sind in Planung.
 
-Hinweis: Supabase verschickt ohne eigenen Mailserver nur wenige Login-Mails pro Stunde. Nach dem ersten Login kann man im Profil ein Passwort festlegen.
+## Was es sonst noch gibt
 
-## Online stellen (optional)
+- 🎨 **Drei Looks zum Umschalten:** Mause Quest (hell & rosa, mit Maus Mimi), Gurt Quest (Nachthimmel mit dickem Erdhörnchen) und CapyQuest (Seerosenteich mit Capybara).
+- 📖 **Lexikon:** Alle Befehle, die du schon gelernt hast, zum Nachschlagen – mit Beispiel und Ausgabe.
+- 🤖 **KI-Hilfe:** Ein Knopf kopiert deine Aufgabe samt Code und Testergebnis als fertige Frage – einfach in ChatGPT, Claude & Co. einfügen.
+- 🏆 **Punkte & Ränge:** Steig vom Anfänger zur Legende auf.
+- 📅 **Tagesaufgaben** für Extrapunkte und ein **Wochenrätsel** mit drei Schwierigkeitsstufen.
+- 👥 **Freunde & Ranglisten:** Füge Freunde hinzu, sieh, wer gerade online ist, und vergleicht eure Punkte.
+- 🎵 **Lofi-Musik** und Soundeffekte (beides einzeln abschaltbar).
+- 📱 Läuft auch auf dem Handy.
 
-Der Ordner ist eine statische Webseite – z. B. über **GitHub Pages** veröffentlichen. Danach die neue Adresse in Supabase (Schritt 4) eintragen und in `js/config.js` die Angaben für Impressum/Datenschutz ausfüllen.
+## Loslegen
 
-## Wie es funktioniert
+1. Öffne **<https://icy3309.github.io/codequest/>**.
+2. Wähle **Python** und starte mit dem ersten Level.
+3. Das war's schon!
 
-| Teil | Dateien |
-|---|---|
-| Seite & Screens | `index.html`, `style.css`, `js/ui.js`, `js/main.js` |
-| Kurse & Level-Daten | `js/courses.js`, `content/python/t01.js` … `t10.js` |
-| Code ausführen & testen | `js/runner/runner.js`, `python-worker.js`, `harness.py` |
-| Editor | `js/editor.js` |
-| Maus-Maskottchen | `js/mascot.js` |
-| Level-Ansicht, Sterne | `js/levels.js` |
-| Login, Cloud, Punkte | `js/net.js` |
-| Freunde, Online-Status, Rangliste | `js/social.js` |
-| Ränge | `js/ranks.js` |
-| Tagesaufgaben | `js/quests.js` |
-| Wochenrätsel | `js/puzzle.js`, `js/puzzles-data.js`, `supabase/puzzles.sql` |
-| KI-Feedback (Prompt kopieren) | `js/feedback.js` |
-| Datenbank | `supabase/schema.sql` |
+**Ohne Anmeldung** wird dein Fortschritt einfach in deinem Browser gespeichert. Wenn du dich **anmeldest**, wird er online gesichert – dann kannst du auf mehreren Geräten weiterspielen und mit Freunden in den Ranglisten antreten.
 
-**Punkte:** Level 30 / Projekt 100 pro Stern (3 Sterne; −1 für Hinweise, −1 für 4+ Fehlversuche, Lösung angesehen = 1 Stern). Tagesaufgaben 20–100. Wochenrätsel 100/200/400 + Bonus für die ersten drei. Online rechnet der **Server** die Punkte aus (`record_levels`, `claim_quest`, `submit_puzzle`); Rätselantworten prüft nur der Server.
+> Beim allerersten Ausführen von Code lädt die App einmalig Python in deinen Browser (ca. 10 MB). Das dauert ein paar Sekunden – danach geht's sofort.
 
-**Ränge:** 🐭 Babymaus (0) → 🧀 Krümelsucherin (300) → 🔍 Käsedetektivin (1.000) → 🔧 Schrauber-Maus (2.500) → 🧠 Mäusegenie (5.000) → 🏰 Käse-Architektin (10.000) → 👑 Mäusekönigin (20.000).
+## Gut zu wissen
 
-**Maskottchen:** Mimi, die Pixel-Schraubermaus (`js/mascot.js`). Sprites sind Zeichen-Raster im Code; Reaktionen über `Mascot.react(modus, text)`.
+- **Kostenlos und ohne Werbung.**
+- Dein Code läuft komplett **in deinem Browser** und wird nirgendwohin geschickt.
+- Der Editor hilft dir absichtlich nicht beim Einrücken oder Klammern-Schließen – so lernst du es richtig und bist später auch ohne Hilfe fit.
 
-### Ein Level hinzufügen
-
-Level sind reine Daten (siehe `content/python/t01.js`). Testarten in `tests`/`hidden`:
-
-- `{ type: 'out', input: ['3'], expect: '...' }` – komplette Ausgabe (Eingaben für `input()`)
-- `{ type: 'has', … }` – Ausgabe enthält den Text
-- `{ type: 'eval', expr: 'f(2)', expect: '4' }` – Python-Ausdruck, Typ zählt
-- `{ type: 'evalout', expr: 'f()', callInput: [...], expect: '...' }` – Ausgabe beim Funktionsaufruf
-- `{ type: 'assert', code: 'assert x == 3', msg: '…' }` – beliebiger Check
-- `{ type: 'src' | 'nosrc', pattern: 'regex', msg: '…' }` – Code muss (nicht) enthalten
-
-Projekte haben `steps` (jeder mit `title`, `task`, `tests`, `hints`); Tests gelten kumulativ, `replaces: true` startet neu. Beim Prüfen ist `random` mit Seed 0 eingefroren (`randint(1, 100)` → 50).
-
-### Neues Wochenrätsel
-
-Das Generator-Skript liegt in `.puzzle-generator/` (per .gitignore nicht im Repo, weil man daraus die Antworten berechnen kann): `python3 .puzzle-generator/gen_puzzles.py js/puzzles-data.js supabase/puzzles.sql`. Die Antworten prüft **nur der Server**: `answer_hash` = SHA-256 von `<pepper>:s<slot>t<stufe>:<antwort ohne Leerzeichen, klein>`; der Pepper liegt nur in `.puzzle-generator/pepper.txt` und in der Tabelle `app_secrets` (für niemanden lesbar). Der Generator erzeugt jedes Mal neue, zufällige Rätsel. Die Rätsel rotieren wöchentlich ab `PUZZLE_START`.
-
-### Weitere Sprachen
-
-`LANGS` in `js/courses.js` auf `ready: true` setzen, Inhalte unter `content/<sprache>/` anlegen und in `js/runner/runner.js` einen Runner ergänzen (JavaScript: Web Worker, SQL: sql.js, HTML/CSS: iframe, Java: externer Ausführungsdienst über eine Edge Function).
+Viel Spaß beim Coden! 🧀

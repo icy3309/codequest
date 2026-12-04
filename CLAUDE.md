@@ -12,7 +12,8 @@ Python-Lern-App im Browser (Level → Aufgabe → automatische Tests) mit Pixel-
 - Online-Teil: **Supabase** (Projekt-Ref `rqvfkpwqozovgqxinfqu`, EU) für Login, Freunde, Ranglisten, Wochenrätsel. Ohne Login läuft alles offline (localStorage, Key `codequest-v1` – nicht umbenennen, sonst ist der Fortschritt weg).
 
 ## Wichtige Dateien
-- `content/python/t01.js` … `t10.js` – Level als Daten (`addTopic`). Format & Testarten: siehe README „Ein Level hinzufügen“.
+- `README.md` – GitHub-Startseite **nur für Spieler** (Beschreibung, Themen, Loslegen). Technisches gehört in `ENTWICKLUNG.md` (Online-Einrichtung, Level-Format, Rätsel-Generator).
+- `content/python/t01.js` … `t10.js` – Level als Daten (`addTopic`). Format & Testarten: siehe `ENTWICKLUNG.md` „Ein Level hinzufügen“.
 - `js/levels.js` – Level-Ansicht, Terminal (interaktives `input()`), Prüfen, Sterne, „So soll es aussehen“, Fast-Treffer.
 - `js/mascot.js` – Maskottchen: Sprite-Sets `MOUSE`, `SQUIRREL`, `CAPY` (Zeichen-Raster 24×14, gleiche Frame-Namen; Capybara: `fix1/2` = abtauchen, `peek` = Kopf raus, Hut `CAPY.hat` orange/leaf), `drawMouse()` wählt nach Modus; `Mascot.react()`, `HeroMouse` (Startseite).
 - Modus: `save.theme` (`mouse`/`squirrel`/`capy`) → `data-theme` auf `<html>`; `js/theme-init.js` setzt ihn schon im `<head>` und malt die Teich-Kachel (`--pond`); `setTheme()` in `js/ui.js` wechselt Modus, Logo, Tab-Titel und Favicon (`THEME_INFO`).
